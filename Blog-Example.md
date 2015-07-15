@@ -100,7 +100,31 @@ try {
 # Front-end
 ## Displaying list of entries
 ```php
-// todo
+echo '<div class="entries">';
+
+try {
+  // Not an efficient solution as it parses all of the entries, but it
+  // illustrates the concept
+  $entries = GSUtils::getFiles('your_blog/entries/');
+
+  foreach ($entries as $entry) {
+    $title   = $entry['title'];
+    $credate = $entry['credate'];
+    $excerpt = GSUtils::excerpt($entry['content'], '50w');
+
+    echo "
+      <div class="entry">
+        <h3>$title</h3>
+        <span class="date">$credate</span>
+        <div class="excerpt">$excerpt</div>
+      </div>
+    ";
+  }
+} catch(Exception $error) {
+  // Error handling
+}
+
+echo '</div>';
 ```
 
 ## Displaying an entry
