@@ -1,10 +1,10 @@
 # Welcome to the GetSimple Utilities Polyfill Wiki!
 The purpose of this project is to provide a library that is:
 
-* portable
-* unified
-* backward/forward compatible
-* well documented
+* **portable** *(easy to add to add/remove from a plugin)*
+* **unified** *(has a consistent, intuitive and stable interface)*
+* **backward/forward compatible** *(works with old and new GetSimple versions)*
+* **well documented**
 
 in order to simplify the typical problems that arise during GetSimple plugin development. These problems include (but are not limited to):
 
@@ -13,7 +13,7 @@ in order to simplify the typical problems that arise during GetSimple plugin dev
 * Remaking/copying methods that exist in the core
 * Building UI elements consistent with administration panel between versions
 
-This project is called "Polyfill" because ideally these functions will be integrated in the future into the GetSimple core. If/when they do, the methods in this repository will become wrappers for the native functions (thus fulfilling the backward/forward compatible point above).
+This project is a "polyfill" because in the ideal scenario, most (if not all) of these functions will be integrated in the future into the GetSimple core in some manner. If/when they do, the methods in this repository will become wrappers for the native functions (thus fulfilling the backward/forward compatible point above).
 
 # Table of Contents
 * [Getting Started](Getting Started)
