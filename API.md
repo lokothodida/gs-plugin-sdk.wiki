@@ -25,18 +25,11 @@ Creates a directory in `/data/other/`.
 GSUtils::mkDir('your_plugin');
 ```
 
-### `rnDir`
-
-```php
-// renames /data/other/old_plugin to /data_other/new_plugin
-GSUtils::rnDir('old_plugin', 'new_plugin');
-```
-
 ### `mvDir`
 
 ```php
-// moves contents of /data/other/old_plugin into /data_other/new_plugin
-GSUtils::mvDir('old_plugin', 'new_plugin');
+// moves contents of /data/other/your_plugin/folder1 into /data_other/your_plugin/folder2
+GSUtils::mvDir('your_plugin/folder1', 'your_plugin/folder2');
 ```
 
 ### `rmDir`
@@ -56,8 +49,11 @@ GSUtils::mkFile('your_plugin/test.txt');
 ### `mvFile`
 
 ```php
-// moves /data/other/your_plugin/test.txt into /data/other/other_plugin/ folder
-GSUtils::mkFile('your_plugin/test.txt', 'other_plugin/);
+// moves /data/other/your_plugin/folder1/test.txt into /data/other/your_plugin/folder2
+GSUtils::mvFile('your_plugin/folder1/test.txt', 'your_plugin/folder2');
+
+// renames /data/other/your_plugin/folder1/test2.txt into /data/other/your_plugin/folder1/test3.txt
+GSUtils::mvFile('your_plugin/folder1/test2.txt', 'your_plugin/folder1/test3.txt');
 ```
 
 ### `editFile`
@@ -73,6 +69,19 @@ GSUtils::rmFile('your_plugin/test.txt');
 ## String Manipulation
 ### `clean`
 ### `slug`
+
+```php
+// turns "Your String HERE" to "your-string-here"
+$string = "Your String HERE";
+$slug   = GSUtils::slug($string);
+```
+
 ### `translit`
+
+```php
+// gets transliteration of some string in the current installation's language
+$string      = /* likely from user input */;
+$transString = GSUtils::translit($string);
+```
 
 ## Fetching Site Information
