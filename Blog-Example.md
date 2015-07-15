@@ -1,4 +1,5 @@
 # Blog Example
+Below are code snippets that can be used to implement one's own simply blogging plugin using the `GSUtils` object.
 
 # Table of Contents
 * [Back-end](#back-end)
@@ -8,6 +9,7 @@
   * [Renaming an entry](#renaming-an-entry)
   * [Deleting an entry](#deleting-an-entry)
 * [Front-end](#front-end)
+  * [Displaying list of entries](#displaying-list-of-entries)
   * [Displaying an entry](#displaying-an-entry)
 
 # Back-end
@@ -96,7 +98,7 @@ try {
 ```
 
 # Front-end
-## Displaying entry information on the front end
+## Displaying an entry
 ```php
 // Assuming that the $_GET array has a suitable parameter, get the entry's filename
 $slug = GSUtils::slug($_GET['entry']);
