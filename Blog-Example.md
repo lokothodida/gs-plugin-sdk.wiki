@@ -1,5 +1,14 @@
 # Blog Example
 
+## Initializing the directory/directories
+```php
+try {
+  GSUtils::mkDir('your_blog/entries', true);
+} catch (Exception $error) {
+  // Error handling if directory couldn't be made
+}
+```
+
 ## Creating a blog entry
 ```php
 // Assuming the data is in the $_POST array
@@ -25,7 +34,7 @@ $credate = $_POST['credate'];
 $content = $_POST['content'];
 $file    = 'your_blog/entries/' . $slug;
 
-GSUtils::editFile($file, array(
+GSUtils::saveFile($file, array(
   'title' => $title,
   'credate' => $credate,
   'content' => $content,
@@ -42,7 +51,7 @@ $newfile = 'your_blog/entries/' . $new;
 
 try {
   GSUtils::mvFile($oldfile, $newfile);
-} catch ($error) {
+} catch (Exception $error) {
   // Error handling if file couldn't be renamed
 }
 ```
@@ -55,7 +64,7 @@ $file = 'your_blog/entries/' . $slug;
 
 try {
   GSUtils::rmFile($file);
-} catch ($error) {
+} catch (Exception $error) {
   // Error handling if file couldn't be deleted
 }
 ```
@@ -80,7 +89,7 @@ try {
      </div>
   ";
 
-} catch ($error) {
+} catch (Exception $error) {
   // Error handling if the file doesn't exist
 }
 ```
