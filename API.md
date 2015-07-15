@@ -7,11 +7,12 @@ GSUtils::methodName(/* arguments */);
 This API notes all of the methods in the core `GSUtils` object.
 
 ## Table of Contents
-* [File/Folder Manipulation](#file-folder-manipulation)
+* [Folder Manipulation](#folder-manipulation)
+* [File Manipulation](#file-manipulation)
 * [String Manipulation](#string-manipulation)
 * [Fetching Site Information](#fetching-site-information)
 
-## File/Folder Manipulation
+## Folder Manipulation
 ### `mkDir`
 Creates a directory in `/data/other/`.
 * `@param  (string) $dir` : directory name
@@ -46,6 +47,7 @@ GSUtils::rmDir('your_plugin', true);
 GSUtils::dirExists('your_plugin/');
 ```
 
+## File Manipulation
 ### `mkFile`
 
 ```php
