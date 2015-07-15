@@ -25,12 +25,18 @@ Creates a directory in `/data/other/`.
 GSUtils::mkDir('your_plugin');
 ```
 
-### `mvDir`
+### `rnDir`
 
 ```php
 // renames /data/other/old_plugin to /data_other/new_plugin
-GSUtils::mvDir('old_plugin', 'new_plugin');
+GSUtils::rnDir('old_plugin', 'new_plugin');
 ```
+
+### `mvDir`
+
+```php
+// moves contents of /data/other/old_plugin into /data_other/new_plugin
+GSUtils::mvDir('old_plugin', 'new_plugin');
 
 ### `rmDir`
 
@@ -47,6 +53,11 @@ GSUtils::mkFile('your_plugin/test.txt');
 ```
 
 ### `mvFile`
+
+```php
+// moves /data/other/your_plugin/test.txt into /data/other/other_plugin/ folder
+GSUtils::mkFile('your_plugin/test.txt', 'other_plugin/);
+```
 
 ### `editFile`
 
