@@ -22,3 +22,4 @@ This project is a "polyfill" because in the ideal scenario, most (if not all) of
 * [UI API](UI API)
 * [Extending the API](Extending the API)
 * [Examples](Examples)
+* [FAQs](FAQs)
