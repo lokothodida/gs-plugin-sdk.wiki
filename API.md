@@ -27,6 +27,9 @@ This API notes all of the methods in the core `GSUtils` object.
   * [`slug`](#slug)
   * [`translit`](#translit)
 * [Fetching Site Information](#fetching-site-information)
+  * [`getPages`](#getpages)
+  * [`getTheme`](#gettheme)
+  * [`getSetting`](#getsetting)
 
 ## Folder Manipulation
 ### `mkDir`
@@ -198,3 +201,7 @@ $transString = GSUtils::translit($string);
 ```
 
 ## Fetching Site Information
+### `getPages`
+### `getTheme`
+### `getSetting`
+### `getUser`
