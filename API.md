@@ -20,6 +20,7 @@ This API notes all of the methods in the core `GSUtils` object.
   * [`mvFile`](#mvfile)
   * [`rmFile`](#rmfile)
   * [`getFile`](#getfile)
+  * [`getFiles`](#getfiles)
   * [`saveFile`](#savefile)
   * [`fileExists`](#fileexists)
 * [String Manipulation](#string-manipulation)
@@ -145,6 +146,12 @@ $test1 = GSUtils::getFile('your_plugin/test1.txt');
 
 // gets (array) contents of /data/other/your_plugin/test2.xml
 $test2 = GSUtils::getFile('your_plugin/test2');
+```
+
+### `getFiles`
+
+```php
+// todo
 ```
 
 ### `saveFile`
