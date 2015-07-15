@@ -7,12 +7,14 @@ The purpose of this project is to provide a library that is:
 * backward/forward compatible
 * well documented
 
-for the purpose of simplifying the typical problems that arise during GetSimple plugin development. These problems include (but are not limited to):
+in order to simplify the typical problems that arise during GetSimple plugin development. These problems include (but are not limited to):
 
 * Building data structures for your plugin
 * Sanitizing user inputs and avoiding XSS vulnerabilities
 * Remaking/copying methods that exist in the core
 * Building UI elements consistent with administration panel between versions
+
+This project is called "Polyfill" because ideally these functions will be integrated in the future into the GetSimple core. If/when they do, the methods in this repository will become wrappers for the native functions (thus fulfilling the backward/forward compatible point above).
 
 # Table of Contents
 * [Getting Started](Getting Started)
