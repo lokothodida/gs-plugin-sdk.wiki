@@ -1,6 +1,17 @@
 # Blog Example
 
-## Initializing the directory/directories
+# Table of Contents
+* [Back-end](#back-end)
+  * [Initializing the directories](#initializing-the-directories)
+  * [Creating an entry](#creating-an-entry)
+  * [Editing an entry](#editing-an-entry)
+  * [Renaming an entry](#renaming-an-entry)
+  * [Deleting an entry](#deleting-an-entry)
+* [Front-end](#front-end)
+  * [Displaying an entry](#displaying-an-entry)
+
+# Back-end
+## Initializing the directories
 ```php
 try {
   // Make /data/other/your_blog/ and /data/other/your_blog/entries/
@@ -84,6 +95,7 @@ try {
 }
 ```
 
+# Front-end
 ## Displaying entry information on the front end
 ```php
 // Assuming that the $_GET array has a suitable parameter, get the entry's filename
