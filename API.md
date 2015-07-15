@@ -61,20 +61,9 @@ Move a folder in `/data/other/`
 | `$overwrite` | `bool` | | overwrite target directory files |
 | **`@return`** | `bool` | | `true` if move is successful |
 
-
 ```php
 // moves contents of /data/other/your_plugin/folder1 into /data_other/your_plugin/folder2
 GSUtils::mvDir('your_plugin/folder1', 'your_plugin/folder2');
-```
-
-### `getDir`
-
-```php
-// get array of contents (filenames) of /data/other/your_plugin/
-GSUtils::getDir('your_plugin/');
-
-// get array of contents (filenames) of /data/other/your_plugin/, including sub-folders
-GSUtils::getDir('your_plugin/', true);
 ```
 
 ### `rmDir`
@@ -82,6 +71,22 @@ GSUtils::getDir('your_plugin/', true);
 ```php
 // removes /data/other/your_plugin folder entirely
 GSUtils::rmDir('your_plugin', true);
+```
+
+### `getDir`
+
+| `@param` | `type` | default | desc |
+|---|:---:|:---:|---|
+| `$dir` | `string` | | directory |
+| `$recursive` | `bool` | `false` | if `true`, returns info about sub-directories as well |
+| **`@return`** | `bool` | | `true` if move is successful |
+
+```php
+// get array of contents (filenames) of /data/other/your_plugin/
+GSUtils::getDir('your_plugin/');
+
+// get array of contents (filenames) of /data/other/your_plugin/, including sub-folders
+GSUtils::getDir('your_plugin/', true);
 ```
 
 ### `dirExists`
