@@ -34,7 +34,7 @@ GSUtils::editFile($file, array(
 
 ## Renaming an entry
 ```php
-// Assuming the data is in the $_POST array
+// Assuming that the $_GET array has a suitable parameter
 $old     = GSUtils::slug($_GET['oldname']);
 $new     = GSUtils::slug($_GET['newname']);
 $oldfile = 'your_blog/entries/' . $old;
@@ -49,7 +49,7 @@ try {
 
 ## Deleting an entry
 ```php
-// Assuming the data is in the $_POST array
+// Assuming that the $_GET array has a suitable parameter
 $slug = GSUtils::slug($_GET['entry']);
 $file = 'your_blog/entries/' . $slug;
 
