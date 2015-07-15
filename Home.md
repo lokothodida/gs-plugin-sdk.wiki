@@ -1,6 +1,6 @@
 Welcome to the GetSimple Utilities Polyfill Wiki!
 
-The purpose of this project is to provide a portable, unified and backward/forward compatible library for simplifying the typical problems that arise during GetSimple plugin development:
+The purpose of this project is to provide a portable, unified and backward/forward compatible library (and API!) for simplifying the typical problems that arise during GetSimple plugin development, including:
 
 * Building data structures for your plugin
 * Sanitizing user inputs and avoiding XSS vulnerabilities
