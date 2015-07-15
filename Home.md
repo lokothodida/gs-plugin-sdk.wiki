@@ -8,5 +8,7 @@ The purpose of this project is to provide a portable, unified and backward/forwa
 * Building UI consistent with administration panel
 
 # Table of Contents
-* [API](#api)
-* [UI API](#ui-api)
+* [API](API)
+* [UI API](UI API)
+* [Extending the API](Extending the API)
+* [Examples](Examples)
