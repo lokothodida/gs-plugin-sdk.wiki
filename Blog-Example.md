@@ -3,6 +3,7 @@
 ## Initializing the directory/directories
 ```php
 try {
+  // Make /data/other/your_blog/ and /data/other/your_blog/entries/
   GSUtils::mkDir('your_blog/entries', true);
 } catch (Exception $error) {
   // Error handling if directory couldn't be made
@@ -11,45 +12,58 @@ try {
 
 ## Creating a blog entry
 ```php
-// Assuming the data is in the $_POST array
+// Assuming the data is in the $_POST array, initialize the file contents
 $slug    = GSUtils::slug($_POST['title']);
 $title   = GSUtils::clean($_POST['title']);
 $credate = $_POST['credate'];
+$pubdate = $_POST['pubdate'];
 $content = $_POST['content'];
 $file    = 'your_blog/entries/' . $slug;
 
-GSUtils::mkFile($file, array(
-  'title' => $title,
-  'credate' => $credate,
-  'content' => $content,
-));
+try {
+  // Create the file using the sanitized contents
+  GSUtils::mkFile($file, array(
+    'title'   => $title,
+    'credate' => $credate,
+    'content' => $content,
+  ));
+} catch (Exception $error) {
+  // Error handling if entry couldn't be created
+}
 ```
 
 ## Editing an entry
 ```php
-// Assuming the data is in the $_POST array
+// Assuming the data is in the $_POST array, initialize the file contents
 $slug    = GSUtils::slug($_POST['title']);
 $title   = GSUtils::clean($_POST['title']);
-$credate = $_POST['credate'];
+$pubdate = $_POST['pubdate'];
 $content = $_POST['content'];
 $file    = 'your_blog/entries/' . $slug;
 
-GSUtils::saveFile($file, array(
-  'title' => $title,
-  'credate' => $credate,
-  'content' => $content,
+try {
+  // Save the new data
+  // @credate property will remain from when it was initially set
+  GSUtils::saveFile($file, array(
+    'title'   => $title,
+    'pubdate' => $pubdate,
+    'content' => $content,
 ));
+} catch (Exception $error) {
+  // Error handling if entry couldn't be edited/saved
+}
 ```
 
 ## Renaming an entry
 ```php
-// Assuming that the $_GET array has a suitable parameter
+// Assuming that the $_GET array has a suitable parameter, get the source/target filenames
 $old     = GSUtils::slug($_GET['oldname']);
 $new     = GSUtils::slug($_GET['newname']);
 $oldfile = 'your_blog/entries/' . $old;
 $newfile = 'your_blog/entries/' . $new;
 
 try {
+  // Rename
   GSUtils::mvFile($oldfile, $newfile);
 } catch (Exception $error) {
   // Error handling if file couldn't be renamed
@@ -58,11 +72,12 @@ try {
 
 ## Deleting an entry
 ```php
-// Assuming that the $_GET array has a suitable parameter
+// Assuming that the $_GET array has a suitable parameter, get the filename
 $slug = GSUtils::slug($_GET['entry']);
 $file = 'your_blog/entries/' . $slug;
 
 try {
+  // Delete
   GSUtils::rmFile($file);
 } catch (Exception $error) {
   // Error handling if file couldn't be deleted
@@ -71,16 +86,18 @@ try {
 
 ## Displaying entry information on the front end
 ```php
-// Assuming that the $_GET array has a suitable parameter
-$slug    = GSUtils::slug($_GET['entry']);
-$file    = 'your_blog/entries/' . $slug;
+// Assuming that the $_GET array has a suitable parameter, get the entry's filename
+$slug = GSUtils::slug($_GET['entry']);
+$file = 'your_blog/entries/' . $slug;
 
 try {
+  // Get the data
   $entry = GSUtils::getFile($file);
-  $title = $entry['title'];
+  $title   = $entry['title'];
   $credate = $entry['credate'];
   $content = $entry['content'];
 
+  // Display the results
   echo "
     <div class="entry">
       <h3>$title</h3>
