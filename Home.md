@@ -1,5 +1,4 @@
-Welcome to the GetSimple Utilities Polyfill Wiki!
-
+# Welcome to the GetSimple Utilities Polyfill Wiki!
 The purpose of this project is to provide a library that is:
 
 * portable
