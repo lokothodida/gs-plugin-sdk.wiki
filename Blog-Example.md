@@ -98,6 +98,11 @@ try {
 ```
 
 # Front-end
+## Displaying list of entries
+```php
+// todo
+```
+
 ## Displaying an entry
 ```php
 // Assuming that the $_GET array has a suitable parameter, get the entry's filename
