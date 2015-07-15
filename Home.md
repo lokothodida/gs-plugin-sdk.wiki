@@ -11,6 +11,7 @@ in order to simplify the typical problems that arise during GetSimple plugin dev
 * Building data structures for your plugin
 * Sanitizing user inputs and avoiding XSS vulnerabilities
 * Remaking/copying methods that exist in the core
+* Safely accessing site data and (in particular) globals
 * Building UI elements consistent with administration panel between versions
 
 This project is a "polyfill" because in the ideal scenario, most (if not all) of these functions will be integrated in the future into the GetSimple core in some manner. If/when they do, the methods in this repository will become wrappers for the native functions (thus fulfilling the backward/forward compatible point above).
