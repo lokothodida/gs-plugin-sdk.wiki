@@ -14,22 +14,33 @@ This API notes all of the methods in the core `GSUtils` object.
 
 ## Folder Manipulation
 ### `mkDir`
-Creates a directory in `/data/other/`.
+Create a directory in `/data/other/` (along with an .htaccess file)
 
 | `@param` | `type` | default | desc |
 |---|:---:|:---:|---|
 | `$dir` | `string` | | directory name |
 | `$mode` | `int` | `0755` | chmod permissions |
 | `$recursive` | `bool` | `false` | if `true` then recursively creates sub-directories if needed |
-| `$htaccess` | `bool` | `true` |  |
+| `$htaccess` | `mixed` | `true` | if `true`, creates .htaccess file with "Deny from all" config; if `false`, no .htaccess is created; otherwise the `string` contents of $htaccess are used as the config |
 | **`@return`** | `bool` | | `true` if directory exists or directory was successfully made |
 
 ```php
 // creates /data/other/your_plugin/ folder with a "Deny from all" htaccess file
 GSUtils::mkDir('your_plugin');
+
+// creates /data/other/other_plugin/ folder with an "Allow from all" htaccess file
+GSUtils::mkDir('other_plugin', 0755, false, "Allow from all");
 ```
 
 ### `cpDir`
+Copy a folder in `/data/other/`
+
+| `@param` | `type` | default | desc |
+|---|:---:|:---:|---|
+| `$source` | `string` | | source directory |
+| `$target` | `string` | | target directory |
+| `$overwrite` | `bool` | | overwrite target directory files |
+| **`@return`** | `bool` | | `true` if copy is successful |
 
 ```php
 // copy contents of /data/other/your_plugin/folder1 into /data_other/your_plugin/folder2
@@ -37,6 +48,15 @@ GSUtils::cpDir('your_plugin/folder1', 'your_plugin/folder2');
 ```
 
 ### `mvDir`
+Move a folder in `/data/other/`
+
+| `@param` | `type` | default | desc |
+|---|:---:|:---:|---|
+| `$source` | `string` | | source directory |
+| `$target` | `string` | | target directory |
+| `$overwrite` | `bool` | | overwrite target directory files |
+| **`@return`** | `bool` | | `true` if move is successful |
+
 
 ```php
 // moves contents of /data/other/your_plugin/folder1 into /data_other/your_plugin/folder2
