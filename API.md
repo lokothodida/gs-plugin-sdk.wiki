@@ -21,7 +21,7 @@ Creates a directory in `/data/other/`.
 * `@return (bool)` : TRUE if directory exists or directory was successfully made
 
 ```php
-// creates /data/other/your_plugin/ folder
+// creates /data/other/your_plugin/ folder with a "Deny from all" htaccess file
 GSUtils::mkDir('your_plugin');
 ```
 
@@ -36,7 +36,7 @@ GSUtils::mvDir('your_plugin/folder1', 'your_plugin/folder2');
 
 ```php
 // removes /data/other/your_plugin folder entirely
-GSUtils::rmDir('your_plugin');
+GSUtils::rmDir('your_plugin', true);
 ```
 
 ### `mkFile`
@@ -68,6 +68,12 @@ GSUtils::rmFile('your_plugin/test.txt');
 
 ## String Manipulation
 ### `clean`
+
+```php
+// removes HTML tags and slashes and decodes entities
+$cleanString = GSUtils::clean($string);
+```
+
 ### `slug`
 
 ```php
