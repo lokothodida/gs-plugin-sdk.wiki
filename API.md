@@ -63,7 +63,30 @@ GSUtils::mvFile('your_plugin/folder1/test.txt', 'your_plugin/folder2');
 GSUtils::mvFile('your_plugin/folder1/test2.txt', 'your_plugin/folder1/test3.txt');
 ```
 
-### `editFile`
+### `getFile`
+
+```php
+// gets (string) contents of /data/other/your_plugin/test1.txt
+$test1 = GSUtils::getFile('your_plugin/test1.txt');
+
+// gets (array) contents of /data/other/your_plugin/test2.xml
+$test2 = GSUtils::getFile('your_plugin/test2');
+```
+
+### `saveFile`
+
+```php
+// Saves (string) contents to /data/other/your_plugin/test1.txt
+GSUtils::saveFile('your_plugin/test1.txt', 'Some text');
+
+// Saves(array) contents to /data/other/your_plugin/test2.xml
+// Text is escaped
+GSUtils::saveFile('your_plugin/test2', array(
+  'title'    => 'Some title',
+  'subtitle' => 'Some subtitle',
+  'contents' => 'Content for you',
+));
+```
 
 
 ### `rmFile`
