@@ -12,7 +12,7 @@ for the purpose of simplifying the typical problems that arise during GetSimple 
 * Building data structures for your plugin
 * Sanitizing user inputs and avoiding XSS vulnerabilities
 * Remaking/copying methods that exist in the core
-* Quickly building UI elements consistent with administration panel between versions
+* Building UI elements consistent with administration panel between versions
 
 # Table of Contents
 * [Getting Started](Getting Started)
