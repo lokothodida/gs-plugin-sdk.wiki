@@ -82,11 +82,11 @@ try {
   $content = $entry['content'];
 
   echo "
-     <div class="entry">
-       <h3>$title</h3>
-       <span class="date">$credate</span>
-       <div class="content">$content</div>
-     </div>
+    <div class="entry">
+      <h3>$title</h3>
+      <span class="date">$credate</span>
+      <div class="content">$content</div>
+    </div>
   ";
 
 } catch (Exception $error) {
