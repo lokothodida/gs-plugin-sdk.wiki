@@ -26,6 +26,7 @@ This API notes all of the methods in the core `GSUtils` object.
   * [`clean`](#clean)
   * [`slug`](#slug)
   * [`translit`](#translit)
+  * [`excerpt`](#excerpt)
 * [Fetching Site Information](#fetching-site-information)
   * [`getPages`](#getpages)
   * [`getTheme`](#gettheme)
@@ -198,6 +199,12 @@ $slug   = GSUtils::slug($string);
 // gets transliteration of some string in the current installation's language
 $string      = /* likely from user input */;
 $transString = GSUtils::translit($string);
+```
+
+### `excerpt`
+
+```php
+// todo
 ```
 
 ## Fetching Site Information
