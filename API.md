@@ -15,11 +15,14 @@ This API notes all of the methods in the core `GSUtils` object.
 ## Folder Manipulation
 ### `mkDir`
 Creates a directory in `/data/other/`.
-* `@param  (string) $dir` : directory name
-* `@param  (int) $mode` : chmod permissions
-* `@param  (bool) $recursive` : if TRUE then recursively creates directories if needed
-* `@param  (mixed) $htaccess`
-* `@return (bool)` : TRUE if directory exists or directory was successfully made
+
+| `@param` | `type` | default | desc |
+|---|:---:|:---:|---|
+| `$dir` | `string` | | directory name |
+| `$mode` | `int` | `0755` | chmod permissions |
+| `$recursive` | `bool` | `false` | if `true` then recursively creates sub-directories if needed |
+| `$htaccess` | `bool` | `true` |  |
+| **`@return`** | `bool` | | `true` if directory exists or directory was successfully made |
 
 ```php
 // creates /data/other/your_plugin/ folder with a "Deny from all" htaccess file
