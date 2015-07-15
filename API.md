@@ -39,6 +39,13 @@ GSUtils::mvDir('your_plugin/folder1', 'your_plugin/folder2');
 GSUtils::rmDir('your_plugin', true);
 ```
 
+### `dirExists`
+
+```php
+// returns TRUE if /data/other/your_plugin exists
+GSUtils::dirExists('your_plugin/');
+```
+
 ### `mkFile`
 
 ```php
@@ -64,6 +71,13 @@ GSUtils::mvFile('your_plugin/folder1/test2.txt', 'your_plugin/folder1/test3.txt'
 ```php
 // deletes /data/other/your_plugin/test.txt
 GSUtils::rmFile('your_plugin/test.txt');
+```
+
+### `fileExists`
+
+```php
+// returns TRUE if /data/other/your_plugin/test.txt exists
+GSUtils::fileExists('your_plugin/test.txt');
 ```
 
 ## String Manipulation
