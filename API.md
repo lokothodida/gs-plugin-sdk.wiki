@@ -8,6 +8,10 @@ This API notes all of the methods in the core `GSUtils` object.
 
 ## Table of Contents
 * [Folder Manipulation](#folder-manipulation)
+  * [`mkDir`](#mkdir)
+  * [`cpDir`](#cpdir)
+  * [`mvDir`](#mvdir)
+  * [`rmDir`](#rmdir)
 * [File Manipulation](#file-manipulation)
 * [String Manipulation](#string-manipulation)
 * [Fetching Site Information](#fetching-site-information)
