@@ -26,11 +26,28 @@ Creates a directory in `/data/other/`.
 GSUtils::mkDir('your_plugin');
 ```
 
+### `cpDir`
+
+```php
+// copy contents of /data/other/your_plugin/folder1 into /data_other/your_plugin/folder2
+GSUtils::cpDir('your_plugin/folder1', 'your_plugin/folder2');
+```
+
 ### `mvDir`
 
 ```php
 // moves contents of /data/other/your_plugin/folder1 into /data_other/your_plugin/folder2
 GSUtils::mvDir('your_plugin/folder1', 'your_plugin/folder2');
+```
+
+### `getDir`
+
+```php
+// get array of contents (filenames) of /data/other/your_plugin/
+GSUtils::getDir('your_plugin/');
+
+// get array of contents (filenames) of /data/other/your_plugin/, including sub-folders
+GSUtils::getDir('your_plugin/', true);
 ```
 
 ### `rmDir`
@@ -53,6 +70,13 @@ GSUtils::dirExists('your_plugin/');
 ```php
 // creates an empty text file in /data/other/your_plugin/test.txt
 GSUtils::mkFile('your_plugin/test.txt');
+```
+
+### `cpFile`
+
+```php
+// copy /data/other/your_plugin/folder1/test.txt into /data/other/your_plugin/folder2
+GSUtils::cpFile('your_plugin/folder1/test.txt', 'your_plugin/folder2');
 ```
 
 ### `mvFile`
