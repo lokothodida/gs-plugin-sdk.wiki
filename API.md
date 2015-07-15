@@ -37,6 +37,7 @@ GSUtils::rnDir('old_plugin', 'new_plugin');
 ```php
 // moves contents of /data/other/old_plugin into /data_other/new_plugin
 GSUtils::mvDir('old_plugin', 'new_plugin');
+```
 
 ### `rmDir`
 
