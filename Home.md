@@ -14,12 +14,14 @@ in order to simplify the typical problems that arise during GetSimple plugin dev
 * Accessing site data such as site/current user settings
 * Building UI elements consistent with administration panel between versions
 
-This project is a "polyfill" because in the ideal scenario, most (if not all) of these functions will be integrated in the future into the GetSimple core in some manner. If/when they do, the methods in this repository will become wrappers for the native functions (thus fulfilling the backward/forward compatible point above).
+This project is a "polyfill" because in the ideal scenario, many of these functions will be integrated in the future into the GetSimple core in some manner. If/when they do, the methods in this repository will become wrappers for the native functions (thus fulfilling the backward/forward compatible point above).
 
 # Table of Contents
 * [Getting Started](Getting Started)
-* [API](API)
-* [UI API](UI API)
+* APIs
+  * [Core](API)
+  * [UI](UI API)
+  * [Plugin](Plugin API)
 * [Extending the API](Extending the API)
 * [Examples](Examples)
 * [FAQs](FAQs)
