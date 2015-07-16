@@ -1,5 +1,5 @@
 # Blog Example
-Below are code snippets that can be used to implement one's own simply blogging plugin using the `GSUtils` object.
+Below are code snippets that can be used to implement one's own simple blogging plugin using the `GSUtils` object.
 
 # Table of Contents
 * [Back-end](#back-end)
@@ -61,7 +61,7 @@ try {
     'title'   => $title,
     'pubdate' => $pubdate,
     'content' => $content,
-));
+  ));
 } catch (Exception $error) {
   // Error handling if entry couldn't be edited/saved
 }
@@ -105,8 +105,12 @@ echo '<div class="entries">';
 try {
   // Not an efficient solution as it parses all of the entries, but it
   // illustrates the concept
+  // Get the entries
   $entries = GSUtils::getFiles('your_blog/entries/');
 
+  // Do whatever sorting/pagination is necessary on them
+
+  // Then display each entry
   foreach ($entries as $entry) {
     $title   = $entry['title'];
     $credate = $entry['credate'];
