@@ -30,6 +30,9 @@ include(GSPLUGINPATH . 'your_plugin/plugin.php');
 // Register the plugin with the correct id
 YourPlugin::register('your_plugin');
 ```
+## Helper methods
+### `i18n`
+### `route`
 
 ## Hooks
 ### `adminPanel`
