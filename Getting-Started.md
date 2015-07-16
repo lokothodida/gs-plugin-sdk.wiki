@@ -1,4 +1,7 @@
 # Getting Started
+
+NEED REFACTOR FOR SDK RENAME
+
 ## Table of Contents
 * [Starting a plugin from scratch](#starting-a-plugin-from-scratch)
   * [Quick Start](#quick-start)
@@ -9,7 +12,7 @@
   * [Quick Start](#quick-start-1)
 
 ## Starting a plugin from scratch
-The repository provides an template for starting out a plugin from the ground up. Simply clone the repo and add the `simple_plugin/` folder and `simple_plugin.php` file to your `/plugins/` folder of your GetSimple installation. Rename the folder and file to your likings (but make sure that they are consistent!), and rename the `SimplePlugin` class in `simple_plugin/plugin.php` to your own, suitable class name. For the rest of the tutorial, we will refer to `simple_plugin` and `SimplePlugin` for the sake of ease.
+The repository provides a template for starting out a plugin from the ground up. Simply clone the repo and add the `simple_plugin/` folder and `simple_plugin.php` file to your `/plugins/` folder of your GetSimple installation. Rename the folder and file to your likings (but make sure that they are consistent!), and rename the `SimplePlugin` class in `simple_plugin/plugin.php` to your own, suitable class name. For the rest of the tutorial, we will refer to `simple_plugin` and `SimplePlugin` for the sake of ease.
 
 This is the structure of the project that you will have:
 
