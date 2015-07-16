@@ -5,7 +5,7 @@
   * [Plugin registration](#plugin-registration)
   * [Administration panel](#administration-panel)
 * [Adding to an existing plugin](#adding-to-an-existing-plugin)
-* [Quick Start](#quick-start)
+  * [Quick Start](#quick-start)
 
 ## Starting a plugin from scratch
 The repository provides an template for starting out a plugin from the ground up. Simply clone the repo and add the `simple_plugin/` folder and `simple_plugin.php` file to your `/plugins/` folder of your GetSimple installation. Rename the folder and file to your likings (but make sure that they are consistent!), and rename the `SimplePlugin` class in `simple_plugin/plugin.php` to your own, suitable class name. For the rest of the tutorial, we will refer to `simple_plugin` and `SimplePlugin` for the sake of ease.
