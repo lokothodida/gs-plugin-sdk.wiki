@@ -1,6 +1,7 @@
 # Installation
 ## Table of Contents
 * [Starting a plugin from scratch](#starting-a-plugin-from-scratch)
+  * [Language configuration](#language-configuration)
   * [Plugin registration](#plugin-registration)
   * [Administration panel](#administration-panel)
 * [Adding to an existing plugin](#adding-to-an-existing-plugin)
@@ -12,6 +13,53 @@ The repository provides an template for starting out a plugin from the ground up
 ### Quick Start
 Every plugin is different, so what is needed to "quick start" a plugin will vary wildly. Below are some of the usual things that you will want to do in order to start building the plugin.
 
+#### Language configuration
+Set the default language by editing the `SimplePlugin` class's `defaultLang` method:
+
+```php
+class SimplePlugin extends GSUtilsPlugin {
+  // ...
+
+  // Sets the default language for the plugin
+  // @return (string) default language
+  protected static function defaultLang() {
+    return 'en_US';   // assumes there is a language file called simple_plugin/lang/en_US.php
+  }
+
+  // ...
+}
+```
+
+Language files are stored in the `simple_plugin/lang/` directory. They consist of arrays like the following:
+
+```php
+// simple_plugin/lang/en_US.php
+$i18n = array(
+  // 'FIXED_KEY'   => 'Value in desired language',
+  'PLUGIN_TITLE'   => 'Your Plugin Title',
+  'PLUGIN_DESC'    => 'Your Plugin description',
+  'MAIN_MSG'       => 'This is the main page',
+  'ERROR'          => 'Error!',
+  'INIT_ERROR_MSG' => 'There was a problem initializing the plugin.',
+  // ...
+);
+```
+
+Accessing an i18n string from within the `SimplePlugin` class is done by calling the `i18n` method from said class:
+
+```php
+// Using the full class name; necessary if the i18n function is used outside
+// of the class definition
+$i18nTitle = SimplePlugin::i18n('PLUGIN_TITLE');
+
+// Using 'self' so the class name isn't explicitly referenced; this is safe
+// to do inside the class definition
+$i18nTitle = self::i18n('PLUGIN_TITLE');
+
+// Echos the string
+self::i18n('PLUGIN_TITLE', true);
+```
+
 #### Plugin registration
 Edit the `SimplePlugin` class and modify the `info` method. It returns information about the plugin necessary for registration:
 
@@ -22,12 +70,15 @@ class SimplePlugin extends GSUtilsPlugin {
   // Provides (meta) information about plugin
   // @return (array)
   protected static function info() {
+    // Notice that we are using SimplePlugin's i18n method for the name
+    // and description so that they are not hard-coded and are language-
+    // sensitive in the /plugins page
     return array(
-      'name'    => 'Your Plugin Name',
+      'name'    => self::i18n('PLUGIN_TITLE'),
       'version' => '0.1',
       'website' => 'http://your.website.com',
       'author'  => 'You',
-      'desc'    => 'Your Plugin Description',
+      'desc'    => self::i18n('PLUGIN_DESC'),
       'tab'     => 'pages',
     );
   }
@@ -82,7 +133,7 @@ Now create/edit your routing pages. These files dictate what will be shown on a 
 <?php
   // /plugins/simple_plugin/admin/main.php
   $title   = GSUtilsUI::title(self::i18n('PLUGIN_TITLE'));
-  $content = GSUtilsUI::paragraph('This is the main page of your plugin');
+  $content = GSUtilsUI::paragraph(self::i18n('MAIN_MSG'));
 ?>
 
 <!--title-->
@@ -115,7 +166,7 @@ Now create/edit your routing pages. These files dictate what will be shown on a 
 <?php
   // /plugins/simple_plugin/admin/error.php
   $title    = GSUtilsUI::title(self::i18n('ERROR'));
-  $errorMsg = GSUtilsUI::error(self::i18n('INIT_ERROR'));
+  $errorMsg = GSUtilsUI::error(self::i18n('INIT_ERROR_MSG'));
 ?>
 
 <!--title-->
