@@ -6,7 +6,15 @@ The administration panel is the main port of user interaction for a GetSimple ad
 * Inform the administrator of the status of any changes they make (e.g. tell them if they were successful, or if there were any errors)
 * (If necessary) divide up blocks of logic into pages that can easily be navigated
 
-The SDK allows you to achieve the above with relative ease. Assuming that you have your `Plugin` class, your task is to implement the `adminPanel` method. It is launched when the administration panel is rendered once the admin visits `/admin/load.php?id=sdk`.
+The SDK allows you to achieve the above whilst abstracting you away from some of the hairier details of the implementation.
+
+## Table of Contents
+* [Setting up the `adminPanel`](#setting-up-the-adminpanel)
+* [Rendering the simple pages](#rendering-the-simple-pages)
+* [Rendering the settings page](#rendering-the-settings-page)
+
+### Setting up the `adminPanel`
+Assuming that you have your `Plugin` class, your task is to implement the `adminPanel` method. It is launched when the administration panel is rendered once the admin visits `/admin/load.php?id=sdk`.
 
 ```php
 class Plugin extends GSPDKPlugin {
@@ -88,7 +96,7 @@ admin/load.php?id=sdk&p=settings --> settings.php
 admin/load.php?id=sdk&p=error    --> error.php
 ```
 
-This will be done using the `adminRoute` method from `GSPDKUtils`.
+This will be done using the `adminRoute` method.
 
 ```php
 protected static function adminPanel() {
@@ -96,9 +104,9 @@ protected static function adminPanel() {
     self::initializeSettings();
 
     // Map each of the urls
-    GSPDKUtils::adminRoute('',         'admin/main.php');
-    GSPDKUtils::adminRoute('settings', 'admin/settings.php');
-    GSPDKUtils::adminRoute('error',    'admin/error.php');
+    self::adminRoute('',         'admin/main.php');
+    self::adminRoute('settings', 'admin/settings.php');
+    self::adminRoute('error',    'admin/error.php');
   } catch (Exception $error) {
     // ...
   }
@@ -112,9 +120,9 @@ protected static function adminPanel() {
   try {
     self::initializeSettings();
 
-    GSPDKUtils::adminRoute('',         'admin/main.php');
-    GSPDKUtils::adminRoute('settings', 'admin/settings.php');
-    GSPDKUtils::adminRoute('error',    'admin/error.php');
+    self::adminRoute('',         'admin/main.php');
+    self::adminRoute('settings', 'admin/settings.php');
+    self::adminRoute('error',    'admin/error.php');
 
     // Quicknav links
     $links = array(
@@ -139,8 +147,23 @@ protected static function adminPanel() {
 }
 ```
 
-Now create/edit your routing pages. These files dictate what will be shown on a page with the url given by the `route` method.
+Before we create the individual pages, we just need to handle the logic for an error being thrown. In this case, we'll just route to the error page.
 
+```php
+protected static function adminPanel() {
+  try {
+    // ...
+  } catch (Exception $error) {
+    // The first parameter being @false forces the admin/error.php page to render
+    // regardless of the url served
+    self::route(false, 'admin/error.php');
+  }
+}
+```
+
+Finally we can create the pages themselves.
+
+### Rendering the simple pages
 ##### Main page
 ```html+php
 <?php
@@ -158,6 +181,22 @@ Now create/edit your routing pages. These files dictate what will be shown on a 
 <?php echo $content; ?>
 ```
 
+##### Initialization error page
+```html+php
+<?php
+  // /plugins/simple_plugin/admin/error.php
+  $title    = GSUtilsUI::title(self::i18n('ERROR'));
+  $errorMsg = GSUtilsUI::error(self::i18n('INIT_ERROR_MSG'));
+?>
+
+<!--title-->
+<?php echo $title; ?>
+
+<!--error message-->
+<?php echo $errorMsg; ?>
+```
+
+### Rendering the settings page
 ##### Settings page
 ```html+php
 <?php
@@ -174,19 +213,4 @@ Now create/edit your routing pages. These files dictate what will be shown on a 
 
 <!--note that this settings page does not do anything in this example-->
 <!--the file in the repository provides a working implementation-->
-```
-
-##### Initialization error page
-```html+php
-<?php
-  // /plugins/simple_plugin/admin/error.php
-  $title    = GSUtilsUI::title(self::i18n('ERROR'));
-  $errorMsg = GSUtilsUI::error(self::i18n('INIT_ERROR_MSG'));
-?>
-
-<!--title-->
-<?php echo $title; ?>
-
-<!--error message-->
-<?php echo $errorMsg; ?>
 ```
