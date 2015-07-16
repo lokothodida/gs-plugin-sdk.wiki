@@ -164,14 +164,14 @@ protected static function adminPanel() {
 Finally we can create the pages themselves.
 
 ### Rendering the simple pages
+The main and error pages are static, and so are dead-easy to render with the `GSPDKUI` object.
+
 ##### Main page
 ```html+php
 <?php
-  // /plugins/simple_plugin/admin/main.php
-  // We are using the GSUtilsUI object to render our text with the desired
-  // markup for the admin panel's interface
-  $title   = GSUtilsUI::title(self::i18n('PLUGIN_TITLE'));
-  $content = GSUtilsUI::paragraph(self::i18n('MAIN_MSG'));
+  // /sdk/admin/main.php
+  $title   = GSPDKUI::title(self::i18n('PLUGIN_TITLE'));
+  $content = GSPDKUI::paragraph(self::i18n('MAIN_MSG'));
 ?>
 
 <!--title-->
@@ -184,9 +184,9 @@ Finally we can create the pages themselves.
 ##### Initialization error page
 ```html+php
 <?php
-  // /plugins/simple_plugin/admin/error.php
-  $title    = GSUtilsUI::title(self::i18n('ERROR'));
-  $errorMsg = GSUtilsUI::error(self::i18n('INIT_ERROR_MSG'));
+  // /sdk/admin/error.php
+  $title    = GSPDKUI::title(self::i18n('ERROR'));
+  $errorMsg = GSPDKUI::error(self::i18n('INIT_ERROR_MSG'));
 ?>
 
 <!--title-->
@@ -197,6 +197,8 @@ Finally we can create the pages themselves.
 ```
 
 ### Rendering the settings page
+The settings page is dynamic. It has a form with input fields which the administrator can fill with their own data, and when the submit button is hit, your plugin processes the data and saves the changes. Furthermore, since there is a state change in that case, we need to inform the administrator of the status of that change. We implement those features here.
+
 ##### Settings page
 ```html+php
 <?php
