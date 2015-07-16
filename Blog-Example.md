@@ -44,13 +44,13 @@ class Blog extends GSUtilsPlugin {
       BlogUtils::mkDir('entries', true);
 
       // Route pages
-      self::route('', 'admin/main.php');
-      self::route('create', 'admin/create.php');
-      self::route('edit', 'admin/edit.php');
-      self::route('delete', 'admin/delete.php');
+      self::adminRoute('',       'admin/main.php');
+      self::adminRoute('create', 'admin/create.php');
+      self::adminRoute('edit',   'admin/edit.php');
+      self::adminRoute('delete', 'admin/delete.php');
     } catch (Exception $error) {
       // Error handling if directory couldn't be made
-      self::route(null, 'admin/error.php');
+      self::adminRoute(null, 'admin/error.php');
     }
   }
 
