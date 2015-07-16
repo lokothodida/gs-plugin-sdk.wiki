@@ -11,6 +11,29 @@
 ## Starting a plugin from scratch
 The repository provides an template for starting out a plugin from the ground up. Simply clone the repo and add the `simple_plugin/` folder and `simple_plugin.php` file to your `/plugins/` folder of your GetSimple installation. Rename the folder and file to your likings (but make sure that they are consistent!), and rename the `SimplePlugin` class in `simple_plugin/plugin.php` to your own, suitable class name. For the rest of the tutorial, we will refer to `simple_plugin` and `SimplePlugin` for the sake of ease.
 
+```
+- simple_plugin.php
+- simple_plugin (directory)
+   - .htaccess (with one line: Deny from all)
+   - gsutils.php
+   - gsutils.ui.php
+   - gsutils.plugin.php
+   - plugin.php
+   - lang (directory) 
+      - .htaccess (with one line: Deny from all)
+      - en_US.php
+   - js (directory)
+      - .htaccess (with one line: Allow from all)
+   - css (directory)
+      - .htaccess (with one line: Allow from all)
+   - img (directory)
+      - .htaccess (with one line: Allow from all)
+   - admin (directory)
+      - main.php
+      - settings.php
+      - error.php
+```
+
 ### Quick Start
 Every plugin is different, so what is needed to "quick start" a plugin will vary. Below are some of the usual things that you will want to do in order to start building the plugin.
 
