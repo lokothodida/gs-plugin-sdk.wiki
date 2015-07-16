@@ -1,6 +1,8 @@
 # Installation
 ## Table of Contents
 * [Starting a plugin from scratch](#starting-a-plugin-from-scratch)
+  * [Plugin registration](#plugin-registration)
+  * [Administration panel](#administration-panel)
 * [Adding to an existing plugin](#adding-to-an-existing-plugin)
 * [Quick Start](#quick-start)
 
@@ -34,7 +36,7 @@ class SimplePlugin extends GSUtilsPlugin {
 }
 ```
 
-#### Administration Panel Interface
+#### Administration Panel
 Edit the `SimplePlugin` class and modify the `adminPanel` method. It renders the administration panel
 
 ```php
@@ -44,28 +46,9 @@ class SimplePlugin extends GSUtilsPlugin {
   // Renders the administration panel
   // @return (void)
   protected static function adminPanel() {
-    $title   = GSUtilsUI::title('Your Plugin');
-    $content = GSUtilsUI::paragraph('This is the main page of your plugin');
-
-    echo $title . $content;
-  }
-
-  // ...
-}
-```
-
-#### Building initial data/settings
-Edit the `SimplePlugin` class and modify the `init` method. It runs before the admin panel is rendered.
-
-```php
-class SimplePlugin extends GSUtilsPlugin {
-  // ...
-
-  // Plugin initialization (prior to admin panel rendering)
-  // @return (void)
-  protected static function init() {
     try {
-      // Create a directory in /data/other
+      // Initialization
+      // Create a directory in /data/other/ to house your data
       GSUtils::mkDir('simple_plugin/');
 
       // Create an initial settings file for your plugin
@@ -74,13 +57,72 @@ class SimplePlugin extends GSUtilsPlugin {
         'setting2' => 'Second setting',
         // ...
       ));
+
+      // Route your back-end pages
+      // Main page (admin url is /admin/load.php?id=simple_plugin)
+      self::route('', 'admin/main.php');
+
+      // Settings (admin url is /admin/load.php?id=simple_plugin&settings)
+      self::route('settings', 'admin/settings.php');
     } catch (Exception $error) {
-      // ...
+      // Error if initialization failed
+      // The @false param makes it route the current url
+      self::route(false, 'admin/error.php');
     }
   }
 
   // ...
 }
+```
+
+Now create/edit your routing pages. These files dictate what will be shown on a page with the url given by the `route` method.
+
+##### Main page
+```html+php
+<?php
+  // /plugins/simple_plugin/admin/main.php
+  $title   = GSUtilsUI::title(self::i18n('PLUGIN_TITLE'));
+  $content = GSUtilsUI::paragraph('This is the main page of your plugin');
+?>
+
+<!--title-->
+<?php echo $title; ?>
+
+<!--content-->
+<?php echo $content; ?>
+```
+
+##### Settings page
+```html+php
+<?php
+  // /plugins/simple_plugin/admin/settings.php
+  $title   = GSUtilsUI::title(self::i18n('SETTINGS'));
+  $content = /* UI for your settings page */;
+?>
+
+<!--title-->
+<?php echo $title; ?>
+
+<!--settings-->
+<?php echo $content; ?>
+
+<!--note that this settings page does not do anything in this example-->
+<!--the file in the repository provides a working implementation-->
+```
+
+##### Initialization error page
+```html+php
+<?php
+  // /plugins/simple_plugin/admin/error.php
+  $title    = GSUtilsUI::title(self::i18n('ERROR'));
+  $errorMsg = GSUtilsUI::error(self::i18n('INIT_ERROR'));
+?>
+
+<!--title-->
+<?php echo $title; ?>
+
+<!--error message-->
+<?php echo $errorMsg; ?>
 ```
 
 ## Adding to an existing plugin
