@@ -4,6 +4,10 @@ Welcome to the GetSimple Plugin SDK wiki.
 ## Table of Contents
 * [Introduction and Aims](Introduction and Aims)
 * [Getting Started](Getting Started)
+* [Common Uses](Common Uses)
+  * [Creating and saving data](Creating and saving data)
+  * [Building an administration panel](Building an administration panel)
+  * [Building custom front-end pages](Building custom front-end pages)
 * [Examples](Examples)
   * [Blog](Blog)
 * [API](API)
