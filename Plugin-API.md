@@ -31,11 +31,12 @@ include(GSPLUGINPATH . 'your_plugin/plugin.php');
 YourPlugin::register('your_plugin');
 ```
 ## Helper methods
+### `path`
 ### `i18n`
 ### `route`
+### `autoload`
 
 ## Hooks
 ### `adminPanel`
-### `autoload`
 
 ## Filters
