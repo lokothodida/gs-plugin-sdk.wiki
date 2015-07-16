@@ -8,6 +8,7 @@ The `GSUtilsUI` object provides wrapper methods for many UI elements of the GetS
   * [`paragraph`](#paragraph)
   * [`metabar`](#metabar)
   * [`table`](#table)
+  * [`quicknav`](#quicknav)
 * [Form elements](#form-elements)
   * [`input`](#input)
   * [`select`](#select)
