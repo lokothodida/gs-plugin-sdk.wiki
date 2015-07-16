@@ -1,17 +1,18 @@
 # Getting Started
 ## Table of Contents
 * [Starting a plugin from scratch](#starting-a-plugin-from-scratch)
-  * [Language configuration](#language-configuration)
-  * [Plugin registration](#plugin-registration)
-  * [Administration panel](#administration-panel)
-* [Adding to an existing plugin](#adding-to-an-existing-plugin)
   * [Quick Start](#quick-start)
+    * [Language configuration](#language-configuration)
+    * [Plugin registration](#plugin-registration)
+    * [Administration panel](#administration-panel)
+* [Adding to an existing plugin](#adding-to-an-existing-plugin)
+  * [Quick Start](#quick-start-1)
 
 ## Starting a plugin from scratch
 The repository provides an template for starting out a plugin from the ground up. Simply clone the repo and add the `simple_plugin/` folder and `simple_plugin.php` file to your `/plugins/` folder of your GetSimple installation. Rename the folder and file to your likings (but make sure that they are consistent!), and rename the `SimplePlugin` class in `simple_plugin/plugin.php` to your own, suitable class name. For the rest of the tutorial, we will refer to `simple_plugin` and `SimplePlugin` for the sake of ease.
 
 ### Quick Start
-Every plugin is different, so what is needed to "quick start" a plugin will vary wildly. Below are some of the usual things that you will want to do in order to start building the plugin.
+Every plugin is different, so what is needed to "quick start" a plugin will vary. Below are some of the usual things that you will want to do in order to start building the plugin.
 
 #### Language configuration
 Set the default language by editing the `SimplePlugin` class's `defaultLang` method:
