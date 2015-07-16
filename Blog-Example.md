@@ -1,5 +1,24 @@
 # Blog Example
-Below are code snippets that can be used to implement one's own simple blogging plugin using the `GSUtils` object.
+Below are code snippets that can be used to implement one's own simple blogging plugin. It is assumed that the following classes were made:
+
+```php
+class Blog extends GSUtilsPlugin {
+  // ...
+}
+```
+
+```php
+class BlogUtils extends GSUtils {
+  // ...
+
+  // Fixes all data path references to /data/other/blog/
+  protected static function dataPath() {
+    return parent::dataPath() . '/blog/';
+  }
+
+  // ...
+}
+```
 
 # Table of Contents
 * [Back-end](#back-end)
@@ -13,35 +32,91 @@ Below are code snippets that can be used to implement one's own simple blogging 
   * [Displaying an entry](#displaying-an-entry)
 
 # Back-end
-## Initializing the directories
 ```php
-try {
-  // Make /data/other/your_blog/ and /data/other/your_blog/entries/
-  GSUtils::mkDir('your_blog/entries', true);
-} catch (Exception $error) {
-  // Error handling if directory couldn't be made
+class Blog extends GSUtilsPlugin {
+  // ...
+
+  // Administration panel
+  protected static function adminPanel() {
+    try {
+      // Initializing directories
+      // Make /data/other/blog/ and /data/other/blog/entries/
+      BlogUtils::mkDir('entries', true);
+
+      // Route pages
+      self::route('', 'admin/main.php');
+      self::route('create', 'admin/create.php');
+      self::route('edit', 'admin/edit.php');
+      self::route('delete', 'admin/delete.php');
+    } catch (Exception $error) {
+      // Error handling if directory couldn't be made
+      self::route(null, 'admin/error.php');
+    }
+  }
+
+  // ...
 }
 ```
 
 ## Creating a blog entry
-```php
-// Assuming the data is in the $_POST array, initialize the file contents
-$slug    = GSUtils::slug($_POST['title']);
-$title   = GSUtils::clean($_POST['title']);
-$credate = $_POST['credate'];
-$pubdate = $_POST['pubdate'];
-$content = $_POST['content'];
-$file    = 'your_blog/entries/' . $slug;
+```html+php
+// /admin/create.php
+if (empty($_POST)) {
+  // Show entry creation form
+  $heading      = GSUtilsUI::title(self::i18n('CREATE'));
+  $entryTitle   = GSUtilsUI::inputTitle('title');
+  $entryContent = GSUtilsUI::richTextEditor('content'); // CKEditor
 
-try {
-  // Create the file using the sanitized contents
-  GSUtils::mkFile($file, array(
-    'title'   => $title,
-    'credate' => $credate,
-    'content' => $content,
-  ));
-} catch (Exception $error) {
-  // Error handling if entry couldn't be created
+  ?>
+
+  <!--heading-->
+  <?php echo $heading; ?>
+
+  <!--form-->
+  <form action="" method="post">
+    <?php echo $entryTitle; ?>
+    <?php echo $content; ?>
+  </form>
+
+  <?php
+} else {
+  // Submit data for creating an entry
+  $slug    = GSUtils::slug($_POST['title']);
+  $title   = GSUtils::clean($_POST['title']);
+  $credate = GSUtils::time();
+  $pubdate = $credate;
+  $content = $_POST['content'];
+  $file    = 'entries/' . $slug;
+
+  try {
+    // Create the file using the sanitized contents
+    GSUtils::mkFile($file, array(
+      'title'   => $title,
+      'credate' => $credate,
+      'content' => $content,
+    ));
+
+    $heading  = GSUtilsUI::title(self::i18n('SUCCESS'));
+    $msg      = GSUtilsUI::success(self::i18n('ENTRY_CREATE_SUCC'));
+    $redirect = BlogUtils::redirect('');
+  } catch (Exception $error) {
+    // Error handling if entry couldn't be created
+    $heading  = GSUtilsUI::title(self::i18n('ERROR'));
+    $msg      = GSUtilsUI::error(self::i18n('ENTRY_DEL_ERROR'));
+    $redirect = BlogUtils::redirect('create');
+  }
+  ?>
+
+  <!--heading-->
+  <?php echo $heading; ?>
+
+  <!--success message-->
+  <?php echo $success; ?>
+
+  <!--redirection script-->
+  <?php echo $redirect; ?>
+
+  <?php
 }
 ```
 
