@@ -19,27 +19,29 @@ This is the structure of the project that you will have:
 ```
 - plugin.php
 - plugin (directory)
-   - .htaccess (with one line: Deny from all)
-   - gsutils.php
-   - gsutilsui.php
-   - gsutilsplugin.php
-   - plugin.php
-   - lang (directory) 
-      - .htaccess (with one line: Deny from all)
-      - en_US.php
-   - js (directory)
-      - .htaccess (with one line: Allow from all)
-   - css (directory)
-      - .htaccess (with one line: Allow from all)
-   - img (directory)
-      - .htaccess (with one line: Allow from all)
-   - admin (directory)
-      - main.php
-      - settings.php
-      - error.php
-   - public (directory)
-      - .htaccess (with one line: Deny from all)
-      - main.php
+  - .htaccess (with one line: Deny from all)
+  - index.php
+  - lang (directory) 
+    - .htaccess (with one line: Deny from all)
+    - en_US.php
+  - js (directory)
+    - .htaccess (with one line: Allow from all)
+  - css (directory)
+    - .htaccess (with one line: Allow from all)
+  - img (directory)
+    - .htaccess (with one line: Allow from all)
+  - admin (directory)
+    - main.php
+    - settings.php
+    - error.php
+  - pages (directory)
+    - .htaccess (with one line: Deny from all)
+    - main.php
+  - lib (directory)
+    - .htaccess (with one line: Deny from all)
+    - gsutils.php
+    - gsutilsui.php
+    - gsutilsplugin.php
 ```
 
 ### Quick Start
