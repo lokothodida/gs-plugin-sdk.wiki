@@ -132,6 +132,8 @@ Now create/edit your routing pages. These files dictate what will be shown on a 
 ```html+php
 <?php
   // /plugins/simple_plugin/admin/main.php
+  // We are using the GSUtilsUI object to render our text with the desired
+  // markup for the admin panel's interface
   $title   = GSUtilsUI::title(self::i18n('PLUGIN_TITLE'));
   $content = GSUtilsUI::paragraph(self::i18n('MAIN_MSG'));
 ?>
@@ -177,7 +179,7 @@ Now create/edit your routing pages. These files dictate what will be shown on a 
 ```
 
 ## Adding to an existing plugin
-Adding the core utility methods to your plugin is simple. Simply download the `your_plugin/gsutils.php` file (and any of the other utility files you might want) to your plugin's folder and `include` it/them where need be in your plugin (e.g. in the main `[plugin_name].php` file in the `/plugins/` folder).
+Adding the core utility methods to your plugin is simple. Download the `gsutils.php` file (and any of the other utility files you might want) to your plugin's folder and `include` it/them where need be in your plugin (e.g. in the main `[plugin_name].php` file in the `/plugins/` folder).
 
 ```php
 // Include this before other files that need the utilities!
@@ -189,3 +191,6 @@ include(GSPLUGINPATH . '[plugin_name]/gsutils.php');
 ### Quick Start
 If you are adding these utilities to an existing project, then it is best to read the API for the methods that you are most interested in using, and use them accordingly, rather than to restructure your whole plugin to fit the repository's example. Typical uses might include:
 
+```php
+// TODO
+```
