@@ -17,12 +17,12 @@ The repository provides a template for starting out a plugin from the ground up.
 This is the structure of the project that you will have:
 
 ```
-- simple_plugin.php
-- simple_plugin (directory)
+- plugin.php
+- plugin (directory)
    - .htaccess (with one line: Deny from all)
    - gsutils.php
-   - gsutils.ui.php
-   - gsutils.plugin.php
+   - gsutilsui.php
+   - gsutilsplugin.php
    - plugin.php
    - lang (directory) 
       - .htaccess (with one line: Deny from all)
@@ -37,6 +37,9 @@ This is the structure of the project that you will have:
       - main.php
       - settings.php
       - error.php
+   - public (directory)
+      - .htaccess (with one line: Deny from all)
+      - main.php
 ```
 
 ### Quick Start
