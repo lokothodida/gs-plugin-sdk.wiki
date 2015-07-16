@@ -1,4 +1,4 @@
-# Installation
+# Getting Started
 ## Table of Contents
 * [Starting a plugin from scratch](#starting-a-plugin-from-scratch)
   * [Language configuration](#language-configuration)
