@@ -13,7 +13,7 @@ The `GSUtilsPlugin` object acts as an interface for registering your plugin and 
 * Extend the class `GSUtilsPlugin` with your own:
 
 ```php
-// /plugins/your_plugin/your_plugin.class.php
+// /plugins/your_plugin/plugin.php
 class YourPlugin extends GSUtilsPlugin {
   // ...
 }
@@ -25,10 +25,10 @@ class YourPlugin extends GSUtilsPlugin {
 ```php
 // Include the class files (and any other necessary files)
 include(GSPLUGINPATH . 'your_plugin/gsutils.plugin.php');
-include(GSPLUGINPATH . 'your_plugin/your_plugin.class.php');
+include(GSPLUGINPATH . 'your_plugin/plugin.php');
 
-// Register the plugin
-YourPlugin::register();
+// Register the plugin with the correct id
+YourPlugin::register('your_plugin');
 ```
 
 ## Hooks
