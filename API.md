@@ -1,4 +1,4 @@
-# API
+# Core API
 The `GSUtils` object has a collection of methods aimed simplifying GetSimple plugin development. Accessing a method by the name `methodName` is done simply by the following:
 
 ```php
