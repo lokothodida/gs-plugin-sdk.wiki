@@ -1,10 +1,16 @@
-# Table of Contents
+# GetSimple Plugin SDK Wiki
+Welcome to the GetSimple Plugin SDK wiki.
+
+## Table of Contents
+* [Introduction and Aims](Introduction and Aims)
 * [Getting Started](Getting Started)
-* APIs
-  * [Core](API)
-  * [UI](UI API)
-  * [Plugin](Plugin API)
-* [Extending the API](Extending the API)
 * [Examples](Examples)
+  * [Blog](Blog)
+* [API](API)
+  * [Core](Core API)
+    * [Extending the core](Extending the core API)
+  * [UI](UI API)
+    * [Extending the UI](Extending the UI API)
+  * [Plugin](Plugin API)
 * [FAQs](FAQs)
 * [Changelog](Changelog)
