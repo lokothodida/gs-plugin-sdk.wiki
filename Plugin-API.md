@@ -33,5 +33,6 @@ YourPlugin::register();
 
 ## Hooks
 ### `adminPanel`
+### `autoload`
 
 ## Filters
