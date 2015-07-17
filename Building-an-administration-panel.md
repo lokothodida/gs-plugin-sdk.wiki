@@ -14,7 +14,7 @@ The SDK allows you to achieve the above whilst abstracting you away from some of
 * [Rendering the settings page](#rendering-the-settings-page)
 
 ### Setting up the `adminPanel`
-Assuming that you have your `Plugin` class, your task is to implement the `adminPanel` method. It is launched when the administration panel is rendered once the admin visits `/admin/load.php?id=sdk`.
+Assuming that you have your `Plugin` class, your task is to implement the `adminPanel` method. It is launched when the administration panel is rendered once the admin visits `/admin/load.php?id=example`.
 
 ```php
 class Example extends GSPlugin {
@@ -30,20 +30,20 @@ class Example extends GSPlugin {
 }
 ```
 
-The first thing you'll want to do is run any initialization processes. This means building the necessary data structures for your plugin to be useful. To that end, we will use the `GSPluginSDKUtils` singleton methods to create the appropriate folders and xml files.
+The first thing you'll want to do is run any initialization processes. This means building the necessary data structures for your plugin to be useful. To that end, we will use `GSPluginUtils` to create the appropriate folders and xml files.
 
 ```php
 protected static function adminPanel() {
   // Wrapping everything in a try block in case an error is thrown
   try {
-    // Create directory /data/other/sdk/ if it doesn't exist
+    // Create directory /data/other/example/ if it doesn't exist
     // This also creates an .htaccess file for us that protects the folder
     // from being accessed by front-end users
-    GSPluginSDKUtils::mkDir('sdk/');
+    GSPluginUtils::mkDir('example/');
 
     // Now create a settings file with some default data
     // These are completely arbitrary settings: make them whatever you need
-    GSPluginSDKUtils::mkFile('sdk/settings', array(
+    GSPluginUtils::mkFile('example/settings', array(
       'height' => '200px',
       'width'  => '600px',
       // ...
@@ -62,9 +62,9 @@ It would probably be wise to wrap this initialization into a private method so t
 ```php
 // Plugin initialization
 private static function initializeSettings() {
-  GSPluginSDKUtils::mkDir('sdk/');
+  GSPluginUtils::mkDir('sdk/');
 
-  GSPluginSDKUtils::mkFile('sdk/settings', array(
+  GSPluginUtils::mkFile('sdk/settings', array(
     'height' => '200px',
     'width'  => '600px',
   ));
@@ -88,12 +88,12 @@ Now, assuming that the initialization was successful, we want to render the admi
 * A settings page in which the admin can configure the plugin
 * An error page that is shown when there is a catastrophic error (like the initialization failing)
 
-To achieve this, we will define these pages in separate files in the `/sdk/admin/` folder: `main.php`, `settings.php` and `error.php`, and map the following urls to those `include` those files:
+To achieve this, we will define these pages in separate files in the `/example/admin/` folder: `main.php`, `settings.php` and `error.php`, and map the following urls to those `include` those files:
 
 ```
-admin/load.php?id=sdk            --> main.php
-admin/load.php?id=sdk&p=settings --> settings.php
-admin/load.php?id=sdk&p=error    --> error.php
+admin/load.php?id=example            --> main.php
+admin/load.php?id=example&p=settings --> settings.php
+admin/load.php?id=example&p=error    --> error.php
 ```
 
 This will be done using the `adminRoute` method.
@@ -139,8 +139,7 @@ protected static function adminPanel() {
     );
 
     // Rendering
-    $quicknav = GSPluginSDKUI::quicknav($links);
-    echo $quicknav;
+    echo GSPluginUI::quicknav($links);
   } catch (Exception $error) {
     // ...
   }
@@ -164,7 +163,7 @@ protected static function adminPanel() {
 Finally we can create the pages themselves.
 
 ### Rendering the simple pages
-The main and error pages are static, and so are dead-easy to render with the `GSPDKUI` object.
+The main and error pages are static, and so are dead-easy to render with `GSPluginUI`.
 
 ##### Main page
 ```html+php
