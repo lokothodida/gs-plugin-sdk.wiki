@@ -17,7 +17,7 @@ The SDK allows you to achieve the above whilst abstracting you away from some of
 Assuming that you have your `Plugin` class, your task is to implement the `adminPanel` method. It is launched when the administration panel is rendered once the admin visits `/admin/load.php?id=sdk`.
 
 ```php
-class Plugin extends GSPluginSDK {
+class Example extends GSPlugin {
   // ...
 
   // Renders the administration panel
@@ -169,9 +169,9 @@ The main and error pages are static, and so are dead-easy to render with the `GS
 ##### Main page
 ```html+php
 <?php
-  // /sdk/admin/main.php
-  $title   = GSPluginSDKUI::title(self::i18n('PLUGIN_TITLE'));
-  $content = GSPluginSDKUI::paragraph(self::i18n('MAIN_MSG'));
+  // /example/admin/main.php
+  $title   = GSPluginUI::title(self::i18n('PLUGIN_TITLE'));
+  $content = GSPluginUI::paragraph(self::i18n('MAIN_MSG'));
 ?>
 
 <!--title-->
@@ -185,8 +185,8 @@ The main and error pages are static, and so are dead-easy to render with the `GS
 ```html+php
 <?php
   // /sdk/admin/error.php
-  $title    = GSPluginSDKUI::title(self::i18n('ERROR'));
-  $errorMsg = GSPluginSDKUI::error(self::i18n('INIT_ERROR_MSG'));
+  $title    = GSPluginUI::title(self::i18n('ERROR'));
+  $errorMsg = GSPluginUI::error(self::i18n('INIT_ERROR_MSG'));
 ?>
 
 <!--title-->
@@ -203,7 +203,7 @@ The settings page is dynamic. It has a form with input fields which the administ
 ```html+php
 <?php
   // /plugins/simple_plugin/admin/settings.php
-  $title   = GSPluginSDKUI::title(self::i18n('SETTINGS'));
+  $title   = GSPluginUI::title(self::i18n('SETTINGS'));
   $content = /* UI for your settings page */;
 ?>
 
