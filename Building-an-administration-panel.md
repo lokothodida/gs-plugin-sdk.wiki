@@ -198,10 +198,54 @@ The main and error pages are static, and so are dead-easy to render with `GSPlug
 ### Rendering the settings page
 The settings page is dynamic. It has a form with input fields which the administrator can fill with their own data, and when the submit button is hit, your plugin processes the data and saves the changes. Furthermore, since there is a state change in that case, we need to inform the administrator of the status of that change. We implement those features here.
 
+```html+php
+if (!empty($_POST)) {
+  // If the form has been submitted, the data needs to be processed
+}
+
+// Render the form
+// ...
+```
+
+We will focus on rendering the form first, and then processing the data.
+
+```html+php
+if (!empty($_POST)) {
+  // ...
+}
+
+// Get the settings data
+$settings = GSPluginUtils::getFile('example/settings');
+
+// Build UI elements
+$title = GSPluginUI::title(self::i18n('SETTINGS'));
+$width = GSPluginUI::input(array(
+  'name' => 'width',
+  'value' => $settings['width'],
+  'label' => self::i18n('WIDTH'),
+);
+$height = GSPluginUI::input(array(
+  'name' => 'height',
+  'value' => $settings['height'],
+  'label' => self::i18n('HEIGHT'),
+);
+$submit = GSPluginUI::submit(self::i18n('SUBMIT'));
+
+// Display the UI
+?>
+
+<?php echo $title; ?>
+
+<form action="" method="post">
+  <?echo $width; ?>
+  <?echo $height; ?>
+  <?echo $submit; ?>
+</form>
+```
 ##### Settings page
 ```html+php
 <?php
-  // /plugins/simple_plugin/admin/settings.php
+  // /example/admin/settings.php
   $title   = GSPluginUI::title(self::i18n('SETTINGS'));
   $content = /* UI for your settings page */;
 ?>
