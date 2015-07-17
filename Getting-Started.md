@@ -9,7 +9,7 @@ In both cases, you benefit from what is provided in the SDK. To begin, follow th
 ## Using the example plugin
 Copy the contents of the repository to the `/plugins/` folder of your GetSimple installation. The file structure is explained in the README.
 
-Rename `/sdk.php` and `/sdk/` to your likings (but ensure that they are consistent), and rename the `Plugin` class in the `/sdk/plugin.php` folder to your liking also. For the rest of the explanations in this repository, we will be assuming the original names for brevity (rather than `[your-plugin-name-here]`).
+Rename `/sdk.php` and `/sdk/` to your likings (but ensure that they are consistent), and rename the `Plugin` class in the `/sdk/plugin.php` file to your liking also. For the rest of the explanations in this wiki, we will be assuming the original names for brevity (rather than `[your-plugin-name-here]`).
 
 ### Language configuration
 
@@ -29,7 +29,7 @@ class Plugin extends GSPDKPlugin {
 }
 ```
 
-Next we ensure that there is a corresponding language file (in this case, `plugin/lang/en_US.php`), and populate the language file with some appropriate language strings to get you going.
+Next we ensure that there is a corresponding language file (in this case, `/sdk/lang/en_US.php`), and populate the language file with some appropriate language strings to get you going.
 
 ```php
 // /sdk/lang/en_US.php
