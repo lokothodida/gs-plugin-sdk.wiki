@@ -139,7 +139,7 @@ protected static function adminPanel() {
     );
 
     // Rendering
-    $quicknav = GSPDKUI::quicknav($links);
+    $quicknav = GSPluginSDKUI::quicknav($links);
     echo $quicknav;
   } catch (Exception $error) {
     // ...
