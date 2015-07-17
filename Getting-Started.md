@@ -16,7 +16,7 @@ Rename `/sdk.php` and `/sdk/` to your likings (but ensure that they are consiste
 The first thing you'll need to do is configure the basic language options for your plugin. This is done in two stages. First, set the default language by editing the `/sdk/plugin.php` file:
 
 ```php
-class Plugin extends GSPDKPlugin {
+class Plugin extends GSPluginSDK {
   // ...
 
   // Sets the default language for the plugin
@@ -48,7 +48,7 @@ $i18n = array(
 Now we need to ensure that the immutable aspects of the plugin's information are registered with the installation. Edit the `info` method to do this:
 
 ```php
-class Plugin extends GSPDKPlugin {
+class Plugin extends GSPluginSDK {
   // ...
 
   // Provides (meta) information about plugin
@@ -82,7 +82,7 @@ This is the minimum required to actually get the plugin off the ground. From her
 ## Using the utility classes
 You can still benefit from the SDK without importing the whole repository. Copy the following files into your plugin's folder, and `include` them where necessary (in this order):
 
-* `/sdk/lib/gspdkutils.php`
-* `/sdk/lib/gspdkui.php`
+* `/sdk/lib/gspluginsdkutils.php`
+* `/sdk/lib/gspluginsdkui.php`
 
 The utility library is now available for use in your plugin. Check out the [common actions/help](#common-actions-and-help) list and the [API](API) for details and specific use-cases.
