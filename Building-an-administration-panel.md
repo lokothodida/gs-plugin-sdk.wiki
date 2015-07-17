@@ -155,7 +155,7 @@ protected static function adminPanel() {
   } catch (Exception $error) {
     // The first parameter being @false forces the admin/error.php page to render
     // regardless of the url served
-    self::route(false, 'admin/error.php');
+    self::adminRoute(false, 'admin/error.php');
   }
 }
 ```
@@ -242,20 +242,27 @@ $submit = GSPluginUI::submit(self::i18n('SUBMIT'));
   <?echo $submit; ?>
 </form>
 ```
-##### Settings page
+
+Now to process the data when the form has been submitted:
+
 ```html+php
-<?php
-  // /example/admin/settings.php
-  $title   = GSPluginUI::title(self::i18n('SETTINGS'));
-  $content = /* UI for your settings page */;
-?>
+if (!empty($_POST)) {
+  // Get the new settings
+  $settings = array();
+  $settings['width'] = $_POST['width'];
+  $settings['height'] = $_POST['height'];
 
-<!--title-->
-<?php echo $title; ?>
+  // Save them
+  try {
+    GSPluginUtils::saveFile('example/settings', $settings);
 
-<!--settings-->
-<?php echo $content; ?>
-
-<!--note that this settings page does not do anything in this example-->
-<!--the file in the repository provides a working implementation-->
+    // Render success message
+    echo GSPluginUI::success(self::i18n('SETTINGS_SUCC'));
+  } catch(Exception $error) {
+    // Render the error message
+    echo GSPluginUI::success(self::i18n('SETTINGS_ERROR'));
+  }
+}
 ```
+
+With that, you have build your administration panel!
