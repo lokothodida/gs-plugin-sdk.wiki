@@ -14,7 +14,7 @@ The SDK allows you to achieve the above whilst abstracting you away from some of
 * [Rendering the settings page](#rendering-the-settings-page)
 
 ### Setting up the `adminPanel`
-Assuming that you have your `Plugin` class, your task is to implement the `adminPanel` method. It is launched when the administration panel is rendered once the admin visits `/admin/load.php?id=example`.
+Assuming that you have your `Example` class, your task is to implement the `adminPanel` method. It is launched when the administration panel is rendered once the admin visits `/admin/load.php?id=example`.
 
 ```php
 class Example extends GSPlugin {
