@@ -9,14 +9,14 @@ In both cases, you benefit from what is provided in the SDK. To begin, follow th
 ## Using the example plugin
 Copy the contents of the repository to the `/plugins/` folder of your GetSimple installation. The file structure is explained in the README.
 
-Rename `/sdk.php` and `/sdk/` to your likings (but ensure that they are consistent), and rename the `Plugin` class in the `/sdk/plugin.php` file to your liking also. For the rest of the explanations in this wiki, we will be assuming the original names for brevity (rather than `[your-plugin-name-here]`).
+Rename `/example.php` and `/example/` to your likings (but ensure that they are consistent), and rename the `Example` class in the `/example/plugin.php` file to your liking also. For the rest of the explanations in this wiki, we will be assuming the original names for brevity (rather than `[your-plugin-name-here]`).
 
 ### Language configuration
 
-The first thing you'll need to do is configure the basic language options for your plugin. This is done in two stages. First, set the default language by editing the `/sdk/plugin.php` file:
+The first thing you'll need to do is configure the basic language options for your plugin. This is done in two stages. First, set the default language by editing the `/example/plugin.php` file:
 
 ```php
-class Plugin extends GSPluginSDK {
+class Example extends GSPlugin {
   // ...
 
   // Sets the default language for the plugin
@@ -29,10 +29,10 @@ class Plugin extends GSPluginSDK {
 }
 ```
 
-Next we ensure that there is a corresponding language file (in this case, `/sdk/lang/en_US.php`), and populate the language file with some appropriate language strings to get you going.
+Next we ensure that there is a corresponding language file (in this case, `/example/lang/en_US.php`), and populate the language file with some appropriate language strings to get you going.
 
 ```php
-// /sdk/lang/en_US.php
+// /example/lang/en_US.php
 $i18n = array(
   // 'FIXED_KEY'   => 'Value in desired language',
   'PLUGIN_TITLE'   => 'Plugin SDK',
@@ -48,7 +48,7 @@ $i18n = array(
 Now we need to ensure that the immutable aspects of the plugin's information are registered with the installation. Edit the `info` method to do this:
 
 ```php
-class Plugin extends GSPluginSDK {
+class Example extends GSPlugin {
   // ...
 
   // Provides (meta) information about plugin
@@ -77,12 +77,12 @@ This is the minimum required to actually get the plugin off the ground. From her
 * [How do I design the admin panel?](Building-an-administration-panel)
 * [How do I create/edit/save data?](Creating-and-saving-data)
 * [How do I create a front-end plugin?](Building-front-end-pages)
-* [Understanding the SDK's structure](https://github.com/lokothodida/gs-plugin-sdk/blob/master/sdk/README.md)
+* [Understanding the SDK's structure](https://github.com/lokothodida/gs-plugin-sdk/blob/master/example/README.md)
 
 ## Using the utility classes
 You can still benefit from the SDK without importing the whole repository. Copy the following files into your plugin's folder, and `include` them where necessary (in this order):
 
-* `/sdk/lib/gspluginsdkutils.php`
-* `/sdk/lib/gspluginsdkui.php`
+* `/example/lib/gspluginutils.php`
+* `/example/lib/gspluginui.php`
 
 The utility library is now available for use in your plugin. Check out the [common actions/help](#common-actions-and-help) list and the [API](API) for details and specific use-cases.
