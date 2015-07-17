@@ -17,7 +17,7 @@ The SDK allows you to achieve the above whilst abstracting you away from some of
 Assuming that you have your `Plugin` class, your task is to implement the `adminPanel` method. It is launched when the administration panel is rendered once the admin visits `/admin/load.php?id=sdk`.
 
 ```php
-class Plugin extends GSPDKPlugin {
+class Plugin extends GSPluginSDK {
   // ...
 
   // Renders the administration panel
@@ -30,7 +30,7 @@ class Plugin extends GSPDKPlugin {
 }
 ```
 
-The first thing you'll want to do is run any initialization processes. This means building the necessary data structures for your plugin to be useful. To that end, we will use the `GSPDKUtils` singleton methods to create the appropriate folders and xml files.
+The first thing you'll want to do is run any initialization processes. This means building the necessary data structures for your plugin to be useful. To that end, we will use the `GSPluginSDKUtils` singleton methods to create the appropriate folders and xml files.
 
 ```php
 protected static function adminPanel() {
@@ -39,11 +39,11 @@ protected static function adminPanel() {
     // Create directory /data/other/sdk/ if it doesn't exist
     // This also creates an .htaccess file for us that protects the folder
     // from being accessed by front-end users
-    GSPDKUtils::mkDir('sdk/');
+    GSPluginSDKUtils::mkDir('sdk/');
 
     // Now create a settings file with some default data
     // These are completely arbitrary settings: make them whatever you need
-    GSPDKUtils::mkFile('sdk/settings', array(
+    GSPluginSDKUtils::mkFile('sdk/settings', array(
       'height' => '200px',
       'width'  => '600px',
       // ...
@@ -62,9 +62,9 @@ It would probably be wise to wrap this initialization into a private method so t
 ```php
 // Plugin initialization
 private static function initializeSettings() {
-  GSPDKUtils::mkDir('sdk/');
+  GSPluginSDKUtils::mkDir('sdk/');
 
-  GSPDKUtils::mkFile('sdk/settings', array(
+  GSPluginSDKUtils::mkFile('sdk/settings', array(
     'height' => '200px',
     'width'  => '600px',
   ));
@@ -170,8 +170,8 @@ The main and error pages are static, and so are dead-easy to render with the `GS
 ```html+php
 <?php
   // /sdk/admin/main.php
-  $title   = GSPDKUI::title(self::i18n('PLUGIN_TITLE'));
-  $content = GSPDKUI::paragraph(self::i18n('MAIN_MSG'));
+  $title   = GSPluginSDKUI::title(self::i18n('PLUGIN_TITLE'));
+  $content = GSPluginSDKUI::paragraph(self::i18n('MAIN_MSG'));
 ?>
 
 <!--title-->
@@ -185,8 +185,8 @@ The main and error pages are static, and so are dead-easy to render with the `GS
 ```html+php
 <?php
   // /sdk/admin/error.php
-  $title    = GSPDKUI::title(self::i18n('ERROR'));
-  $errorMsg = GSPDKUI::error(self::i18n('INIT_ERROR_MSG'));
+  $title    = GSPluginSDKUI::title(self::i18n('ERROR'));
+  $errorMsg = GSPluginSDKUI::error(self::i18n('INIT_ERROR_MSG'));
 ?>
 
 <!--title-->
@@ -203,7 +203,7 @@ The settings page is dynamic. It has a form with input fields which the administ
 ```html+php
 <?php
   // /plugins/simple_plugin/admin/settings.php
-  $title   = GSUtilsUI::title(self::i18n('SETTINGS'));
+  $title   = GSPluginSDKUI::title(self::i18n('SETTINGS'));
   $content = /* UI for your settings page */;
 ?>
 
