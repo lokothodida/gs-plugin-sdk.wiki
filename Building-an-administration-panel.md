@@ -260,7 +260,7 @@ if (!empty($_POST)) {
     echo GSPluginUI::success(self::i18n('SETTINGS_SUCC'));
   } catch(Exception $error) {
     // Render the error message
-    echo GSPluginUI::success(self::i18n('SETTINGS_ERROR'));
+    echo GSPluginUI::error(self::i18n('SETTINGS_ERROR'));
   }
 }
 ```
