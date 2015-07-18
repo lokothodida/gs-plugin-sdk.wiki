@@ -237,9 +237,9 @@ $submit = GSPluginUI::submit(self::i18n('SUBMIT'));
 <?php echo $title; ?>
 
 <form action="" method="post">
-  <?echo $width; ?>
-  <?echo $height; ?>
-  <?echo $submit; ?>
+  <?php echo $width; ?>
+  <?php echo $height; ?>
+  <?php echo $submit; ?>
 </form>
 ```
 
