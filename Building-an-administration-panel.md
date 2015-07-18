@@ -62,9 +62,9 @@ It would probably be wise to wrap this initialization into a private method so t
 ```php
 // Plugin initialization
 private static function initializeSettings() {
-  GSPluginUtils::mkDir('sdk/');
+  GSPluginUtils::mkDir('example/');
 
-  GSPluginUtils::mkFile('sdk/settings', array(
+  GSPluginUtils::mkFile('example/settings', array(
     'height' => '200px',
     'width'  => '600px',
   ));
@@ -183,7 +183,7 @@ The main and error pages are static, and so are dead-easy to render with `GSPlug
 ##### Initialization error page
 ```html+php
 <?php
-  // /sdk/admin/error.php
+  // /example/admin/error.php
   $title    = GSPluginUI::title(self::i18n('ERROR'));
   $errorMsg = GSPluginUI::error(self::i18n('INIT_ERROR_MSG'));
 ?>
