@@ -1,10 +1,4 @@
-# Core API
-The `GSUtils` object has a collection of methods aimed simplifying GetSimple plugin development. Accessing a method by the name `methodName` is done simply by the following:
-
-```php
-GSUtils::methodName(/* arguments */);
-```
-This API notes all of the methods in the core `GSUtils` object.
+The `GSPluginUtils` singleton class is the utility belt of the SDK. It provides a collection of useful methods for simplifying common back-end development actions.
 
 ## Table of Contents
 * [Folder Manipulation](#folder-manipulation)
