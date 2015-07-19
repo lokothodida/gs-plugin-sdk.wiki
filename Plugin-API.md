@@ -1,6 +1,29 @@
 # Plugin API
 
-The `GSUtilsPlugin` object acts as an interface for registering your plugin and its hooks/filters. It is meant to be extended so that you can implement the various procedures that you want to run.
+The `GSPlugin` singleton class acts as an abstraction for initializing and registering your plugin. It provides a collection of methods and interfaces to make the registration easier, as well as interfaces (which you should implement).
+
+The class is used by extending it with your own:
+
+```php
+class Example extends GSPlugin {
+  // ...
+}
+```
+
+`Example` now inherits all of `GSPlugin`'s methods, and you are now free to implement the interfaces with the help of those methods.
+
+# Table of Contents
+* [Methods](#methods)
+  * [`i18n`](#i18n)
+  * [`adminPath`](#adminpath)
+  * [`adminRoute`](#adminroute)
+  * [`frontPath`](#frontpath)
+  * [`frontRoute`](#frontroute)
+* [Interfaces](#interfaces)
+  * [`adminTab`](#admintab)
+  * [`adminPanel`](#adminpanel)
+  * [`adminSidebar`](#adminsidebar)
+  * [`frontPages`](#frontpages)
 
 # Table of Contents
 * [Usage](#usage)
