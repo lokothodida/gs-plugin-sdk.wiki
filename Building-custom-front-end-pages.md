@@ -56,3 +56,5 @@ try {
   echo self::i18n('PAGE_NOT_FOUND');
 }
 ```
+
+The other pages are done in identical fashion.
