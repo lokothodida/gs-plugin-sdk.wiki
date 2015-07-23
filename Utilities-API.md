@@ -1,3 +1,37 @@
+## Utilities
+```php
+// Initialize
+$utils = new GSUtils($args);
+// or
+$utils = gs_utils($args);
+```
+### __construct
+Initializes the object
+```php
+/*
+ * @param (array)  $args
+ *   @key (string) id     plugin id
+ */
+$utils = new GSUtils(array(
+  'id' => 'your_plugin',
+));
+```
+
+### mkdir
+Makes a directory in the `data/other` directory.
+
+```php
+/*
+ * @param (string) $directory
+ * @param (int)    $mode = 0755
+ */
+// Creates /data/other/your_plugin/pages with a "Deny from all" .htaccess file
+$utils->mkdir('pages');
+```
+
+
+## DEPRECATED
+
 The `GSPluginUtils` singleton class is the utility belt of the SDK. It provides a collection of useful methods for simplifying common back-end development actions.
 
 ## Table of Contents
